@@ -2980,12 +2980,20 @@ async function downloadPdfDirect() {
         `;
         fallbackContainer.classList.remove("hidden");
       }
-    } else {
+   } else {
       window.print();
     }
   } catch (err) {
     console.error("html2pdf error:", err);
-    downloadPdfModal();
+    await downloadPdfModal();
+    if (fallbackContainer) {
+      fallbackContainer.innerHTML = `
+        <p class="text-xs text-amber-300 font-semibold">
+          Unduhan PDF langsung dibatasi browser/WebView ini. Silakan simpan gambar hasil render di bawah atau buka link di Chrome untuk mengunduh PDF.
+        </p>
+      `;
+      fallbackContainer.classList.remove("hidden");
+    }
   } finally {
     if (btnDownload) {
       btnDownload.disabled = false;
