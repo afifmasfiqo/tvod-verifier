@@ -654,10 +654,12 @@ async function checkGarudaBlacklistStatus(garudaId, username) {
   if (supabaseClient) {
     try {
       let query = supabaseClient.from('garuda_blacklist').select('*');
-      if (garudaId) {
-        query = query.or(`garuda_id.eq.${garudaId},username.eq.${username}`);
+      if (garudaId && username) {
+        query = query.or(`garuda_id.eq.${garudaId},username.ilike.${username}`);
+      } else if (garudaId) {
+        query = query.eq('garuda_id', garudaId);
       } else if (username) {
-        query = query.eq('username', username);
+        query = query.ilike('username', username);
       } else {
         if (banBanner) banBanner.classList.add("hidden");
         return false;
