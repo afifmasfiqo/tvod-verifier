@@ -1114,12 +1114,31 @@ async function fetchVoterProfileFromSupabase(username) {
 
 // 🚫 PENGAMBILAN DAFTAR FROZEN DI CLIENT UNTUK FILTER LAPORAN
 async function getFrozenListClient() {
+  const lampungFallbackIds = [
+    "896",
+    "901",
+    "904",
+    "962",
+    "963",
+    "964",
+    "968",
+    "969",
+    "9901",
+    "9902",
+    "9903",
+    "9904",
+    "9905"
+  ];
+
   try {
-    const res = await fetch('/frozen_list.json');
+    const res = await fetch('/frozen_list.json', { cache: 'no-store' });
+    if (!res.ok) return lampungFallbackIds;
     const data = await res.json();
-    return data.frozenIds || [];
+    return Array.isArray(data.frozenIds) && data.frozenIds.length > 0
+      ? data.frozenIds
+      : lampungFallbackIds;
   } catch (e) {
-    return ["962", "904", "969", "963", "901", "964", "896", "968"];
+    return lampungFallbackIds;
   }
 }
 
