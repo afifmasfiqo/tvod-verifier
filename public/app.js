@@ -2437,9 +2437,21 @@ async function handleCastVote(e) {
     if (!memberCheck.valid) {
       if (btn) {
         btn.disabled = true;
-        btn.innerText = memberCheck.status === "BLACKLIST"
-          ? (getCurrentUserLang() === "en" ? "⛔ Access Denied: Account Frozen" : "⛔ Akses Ditolak: Akun Dibekukan")
-          : (getCurrentUserLang() === "en" ? "⛔ UNREGISTERED / BELUM TERDAFTAR" : "⛔ BELUM TERDAFTAR");
+        const isFrozen = memberCheck.status === "FROZEN";
+        const isUnregistered = memberCheck.status === "UNREGISTERED";
+        if (isFrozen) {
+          btn.innerText = getCurrentUserLang() === "en"
+            ? "⛔ Access Denied: Account Frozen"
+            : "⛔ Akses Ditolak: Akun Dibekukan";
+        } else if (isUnregistered) {
+          btn.innerText = getCurrentUserLang() === "en"
+            ? "⛔ UNREGISTERED / BELUM TERDAFTAR"
+            : "⛔ BELUM TERDAFTAR";
+        } else {
+          btn.innerText = getCurrentUserLang() === "en"
+            ? "⛔ Verification Failed / Akses Ditolak"
+            : "⛔ Verifikasi Gagal / Akses Ditolak";
+        }
         btn.className = "w-full bg-red-950 text-red-400 font-bold py-3.5 rounded-xl text-sm cursor-not-allowed border border-red-700";
       }
       showLocalizedAlert(memberCheck.message.id, memberCheck.message.en);
